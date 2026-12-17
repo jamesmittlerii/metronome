@@ -4,13 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 3847",
-    "build": "tsc && vite build",
+    "dev": "cp index.dev.html index.html && vite --host 127.0.0.1 --port 3847",
+    "build": "cp index.dev.html index.html && tsc && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 3847"
   },
   "devDependencies": {
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   },
-  "description": "Mechanical metronome for GitHub Pages"
+  "description": "Simple metronome for GitHub Pages"
 }

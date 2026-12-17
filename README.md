@@ -11,9 +11,6 @@ npm run dev
 
 ## GitHub Pages
 
-The built site lives in `docs/`. In the repo **Settings → Pages**, set:
+`npm run build` writes the static site into `index.html` + `assets/` at the repo root (what Pages serves when source is **Deploy from a branch → / (root)**).
 
-- Source: **Deploy from a branch**
-- Branch: `main` / `/docs`
-
-Or switch the source to **GitHub Actions** to use the included workflow.
+Optional: in **Settings → Pages**, switch the source to **GitHub Actions** to use the included workflow instead.
