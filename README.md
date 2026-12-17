@@ -11,4 +11,9 @@ npm run dev
 
 ## GitHub Pages
 
-Push to `main`, then set Pages source to **GitHub Actions**.
+The built site lives in `docs/`. In the repo **Settings → Pages**, set:
+
+- Source: **Deploy from a branch**
+- Branch: `main` / `/docs`
+
+Or switch the source to **GitHub Actions** to use the included workflow.

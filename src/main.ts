@@ -48,8 +48,7 @@ app.innerHTML = `
             aria-label="Tempo"
             aria-valuemin="40" aria-valuemax="208" aria-valuenow="100"
             aria-orientation="vertical">
-            <circle class="weight-body" cx="${PIVOT_X}" cy="200" r="20"
-              fill="#1a1a1a"/>
+            <circle class="weight-body" cx="${PIVOT_X}" cy="200" r="20"/>
             <circle class="weight-hole" cx="${PIVOT_X}" cy="200" r="4.5"
               fill="#f4f2ee"/>
           </g>
@@ -59,7 +58,7 @@ app.innerHTML = `
         <circle cx="${PIVOT_X}" cy="${PIVOT_Y}" r="4" fill="#f4f2ee"/>
       </svg>
     </div>
-    <p class="bpm"><span id="bpmValue">100</span><span>BPM</span></p>
+    <p class="bpm"><span id="bpmValue">100</span><span class="unit">BPM</span></p>
   </div>
 `
 
@@ -230,6 +229,7 @@ function loop(now: number): void {
   if (!notePlayedThisSwing && u >= 0.5) {
     notePlayedThisSwing = true
     phase += 1
+    flashWeight()
     audio.tick(pitchFromWeight(state.weightT), phase % 2 === 0)
   }
 
@@ -240,6 +240,19 @@ function loop(now: number): void {
   }
 
   rafId = requestAnimationFrame(loop)
+}
+
+let flashTimer = 0
+
+function flashWeight(): void {
+  weightEl.classList.remove('sounding')
+  // Force restart so rapid beats still retrigger the color
+  void weightEl.getBoundingClientRect()
+  weightEl.classList.add('sounding')
+  window.clearTimeout(flashTimer)
+  flashTimer = window.setTimeout(() => {
+    weightEl.classList.remove('sounding')
+  }, 220)
 }
 
 placeWeight(state.weightT)

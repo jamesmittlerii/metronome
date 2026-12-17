@@ -3,8 +3,8 @@
   --bg-glow: #ebe7e0;
   --ink: #1a1a1a;
   --ink-soft: #6b6b6b;
-  --line: #2a2a2a;
   --weight: #1a1a1a;
+  --weight-hit: #e85d4c;
   --accent: #e85d4c;
   --font: 'Outfit', 'Helvetica Neue', sans-serif;
   color-scheme: light;
@@ -43,13 +43,15 @@ body {
   gap: 0.65rem;
   justify-items: center;
   align-content: center;
+  width: min(98vw, calc(100dvh - 3.25rem));
 }
 
 .metronome {
-  /* Fill nearly the full viewport; aspect matches the SVG viewBox */
-  height: min(calc(100dvh - 3.25rem), 98vw);
-  width: auto;
+  /* Explicit width avoids Chrome collapsing height+aspect-ratio+width:auto */
+  width: min(98vw, calc((100dvh - 3.25rem) * 360 / 350));
+  max-height: calc(100dvh - 3.25rem);
   aspect-ratio: 360 / 350;
+  height: auto;
   cursor: pointer;
   user-select: none;
   touch-action: none;
@@ -60,6 +62,7 @@ body {
   width: 100%;
   height: 100%;
   display: block;
+  overflow: visible;
 }
 
 .weight {
@@ -68,6 +71,16 @@ body {
 
 .weight.dragging {
   cursor: grabbing;
+}
+
+.weight-body {
+  fill: var(--weight);
+  transition: fill 0.12s ease;
+}
+
+.weight.sounding .weight-body {
+  fill: var(--weight-hit);
+  transition: fill 0.04s ease;
 }
 
 .weight:focus-visible .weight-body {
@@ -85,7 +98,11 @@ body {
   line-height: 1;
 }
 
-.bpm span {
+.bpm #bpmValue {
+  font-size: 1em;
+}
+
+.bpm .unit {
   font-size: 0.45em;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -96,6 +113,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .pendulum {
+    transition: none;
+  }
+
+  .weight-body {
     transition: none;
   }
 }
