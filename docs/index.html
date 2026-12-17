@@ -16,8 +16,12 @@
     <div id="app"></div>
     <script>
       // GitHub Pages serves the repo root (not the Vite build). On the live
-      // site, send visitors to the built app in /docs.
-      if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      // site, send visitors to the built app in /docs. Skip if already there
+      // so the copied docs/index.html does not redirect in a loop.
+      if (
+        !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
+        !/\/docs\/?$/.test(location.pathname)
+      ) {
         location.replace('./docs/')
       }
     </script>
