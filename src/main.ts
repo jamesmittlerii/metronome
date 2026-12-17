@@ -5,12 +5,12 @@ import {
   pitchFromWeight,
 } from './audio'
 
-const PIVOT_X = 160
-const PIVOT_Y = 340
-const ROD_TOP_Y = 48
-const WEIGHT_MIN_Y = 70
-const WEIGHT_MAX_Y = 280
-const MAX_SWING_DEG = 32
+const PIVOT_X = 180
+const PIVOT_Y = 330
+const ROD_TOP_Y = 22
+const WEIGHT_MIN_Y = 48
+const WEIGHT_MAX_Y = 275
+const MAX_SWING_DEG = 30
 
 type State = {
   weightT: number
@@ -39,24 +39,24 @@ app.innerHTML = `
   <div class="stage">
     <div class="metronome" id="metronome" role="button" tabindex="0"
       aria-pressed="false" aria-label="Metronome, tap to start or stop">
-      <svg viewBox="0 0 320 380" aria-hidden="true">
+      <svg viewBox="0 0 360 350" aria-hidden="true">
         <g class="pendulum" id="pendulum">
           <line id="rod" x1="${PIVOT_X}" y1="${PIVOT_Y}" x2="${PIVOT_X}" y2="${ROD_TOP_Y}"
-            stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+            stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round"/>
 
           <g class="weight" id="weight" tabindex="0" role="slider"
             aria-label="Tempo"
             aria-valuemin="40" aria-valuemax="208" aria-valuenow="100"
             aria-orientation="vertical">
-            <circle class="weight-body" cx="${PIVOT_X}" cy="200" r="18"
+            <circle class="weight-body" cx="${PIVOT_X}" cy="200" r="20"
               fill="#1a1a1a"/>
-            <circle class="weight-hole" cx="${PIVOT_X}" cy="200" r="4"
+            <circle class="weight-hole" cx="${PIVOT_X}" cy="200" r="4.5"
               fill="#f4f2ee"/>
           </g>
         </g>
 
-        <circle cx="${PIVOT_X}" cy="${PIVOT_Y}" r="10" fill="#1a1a1a"/>
-        <circle cx="${PIVOT_X}" cy="${PIVOT_Y}" r="3.5" fill="#f4f2ee"/>
+        <circle cx="${PIVOT_X}" cy="${PIVOT_Y}" r="11" fill="#1a1a1a"/>
+        <circle cx="${PIVOT_X}" cy="${PIVOT_Y}" r="4" fill="#f4f2ee"/>
       </svg>
     </div>
     <p class="bpm"><span id="bpmValue">100</span><span>BPM</span></p>

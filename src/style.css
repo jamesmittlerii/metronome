@@ -35,20 +35,21 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: clamp(0.5rem, 2vh, 1rem) clamp(0.5rem, 3vw, 1.5rem);
+  padding: 0.4rem 0.5rem 0.75rem;
 }
 
 .stage {
   display: grid;
-  gap: clamp(0.75rem, 2vh, 1.5rem);
+  gap: 0.65rem;
   justify-items: center;
   align-content: center;
 }
 
 .metronome {
-  /* Tall 3:4 graphic — size from viewport so it fills most of the screen */
-  width: min(92vw, 62dvh);
-  aspect-ratio: 3 / 4;
+  /* Fill nearly the full viewport; aspect matches the SVG viewBox */
+  height: min(calc(100dvh - 3.25rem), 98vw);
+  width: auto;
+  aspect-ratio: 360 / 350;
   cursor: pointer;
   user-select: none;
   touch-action: none;
