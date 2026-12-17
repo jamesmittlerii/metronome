@@ -117,10 +117,10 @@ app.innerHTML = `
             aria-orientation="vertical">
             <rect class="weight-body" x="142" y="200" width="36" height="28" rx="4"
               fill="url(#brassGrad)" filter="url(#softShadow)"/>
-            <rect x="146" y="204" width="28" height="8" rx="2" fill="#f0d78c" opacity="0.35"/>
+            <rect class="weight-shine" x="146" y="204" width="28" height="8" rx="2" fill="#f0d78c" opacity="0.35"/>
             <circle class="weight-ring" cx="160" cy="214" r="5.5" fill="#2a1810"
               stroke="#f0d78c" stroke-width="1.5"/>
-            <circle cx="160" cy="214" r="2" fill="#c9a46a"/>
+            <circle class="weight-dot" cx="160" cy="214" r="2" fill="#c9a46a"/>
           </g>
 
           <!-- Tip bob -->
@@ -172,7 +172,9 @@ const metronomeEl = document.querySelector<HTMLElement>('#metronome')!
 const pendulumEl = document.querySelector<SVGGElement>('#pendulum')!
 const weightEl = document.querySelector<SVGGElement>('#weight')!
 const weightBody = document.querySelector<SVGRectElement>('.weight-body')!
+const weightShine = document.querySelector<SVGRectElement>('.weight-shine')!
 const weightRing = document.querySelector<SVGCircleElement>('.weight-ring')!
+const weightDot = document.querySelector<SVGCircleElement>('.weight-dot')!
 const bpmValue = document.querySelector<HTMLElement>('#bpmValue')!
 const pitchValue = document.querySelector<HTMLElement>('#pitchValue')!
 const hzValue = document.querySelector<HTMLElement>('#hzValue')!
@@ -193,9 +195,9 @@ function placeWeight(t: number): void {
   state.weightT = Math.min(1, Math.max(0, t))
   const y = weightYFromT(state.weightT)
   weightBody.setAttribute('y', String(y - 14))
+  weightShine.setAttribute('y', String(y - 10))
   weightRing.setAttribute('cy', String(y))
-  const inner = weightEl.querySelector('circle:last-of-type')
-  inner?.setAttribute('cy', String(y))
+  weightDot.setAttribute('cy', String(y))
 
   const bpm = bpmFromWeight(state.weightT)
   const hz = pitchFromWeight(state.weightT)
