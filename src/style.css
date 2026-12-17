@@ -35,18 +35,19 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: clamp(0.5rem, 2vh, 1rem) clamp(0.5rem, 3vw, 1.5rem);
 }
 
 .stage {
-  width: min(100%, 20rem);
   display: grid;
-  gap: 1.25rem;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
   justify-items: center;
+  align-content: center;
 }
 
 .metronome {
-  width: min(100%, 18rem);
+  /* Tall 3:4 graphic — size from viewport so it fills most of the screen */
+  width: min(92vw, 62dvh);
   aspect-ratio: 3 / 4;
   cursor: pointer;
   user-select: none;
@@ -75,7 +76,7 @@ body {
 
 .bpm {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
@@ -84,7 +85,7 @@ body {
 }
 
 .bpm span {
-  font-size: 0.75rem;
+  font-size: 0.45em;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
