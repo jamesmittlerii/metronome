@@ -134,10 +134,11 @@ function onWeightPointerUp(e: PointerEvent): void {
   } catch {
     /* already released */
   }
-  // Prevent the tap from also toggling start/stop after a drag
+  // Prevent the release after a drag from also toggling start/stop
   if (pointerMoved) {
     e.stopPropagation()
   }
+  pointerMoved = false
 }
 
 weightEl.addEventListener('pointerdown', onWeightPointerDown)
