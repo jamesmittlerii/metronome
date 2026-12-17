@@ -12,17 +12,17 @@
   </head>
   <body>
     <div id="app"></div>
-    <script>
+    <script type="module">
       // GitHub Pages serves the repo root (not the Vite build). On the live
-      // site, send visitors to the built app in /docs. Skip if already there
-      // so the copied docs/index.html does not redirect in a loop.
-      if (
+      // site, send visitors to /docs without fetching /src/main.ts (404).
+      const onPagesRoot =
         !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
         !/\/docs\/?$/.test(location.pathname)
-      ) {
+      if (onPagesRoot) {
         location.replace('./docs/')
+      } else {
+        await import('/src/main.ts')
       }
     </script>
-    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
