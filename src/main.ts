@@ -30,6 +30,7 @@ const audio = new MetronomeAudio()
 let rafId = 0
 let lastTickAt = 0
 let phase = 0
+let notePlayedThisSwing = false
 let dragging = false
 let pointerMoved = false
 
@@ -168,6 +169,7 @@ async function start(): Promise<void> {
   state.running = true
   state.side = 1
   phase = 0
+  notePlayedThisSwing = false
   lastTickAt = performance.now()
   metronomeEl.setAttribute('aria-pressed', 'true')
   cancelAnimationFrame(rafId)
@@ -216,18 +218,25 @@ function loop(now: number): void {
   if (!state.running) return
 
   const bpm = bpmFromWeight(state.weightT)
+  // One beat = extreme → 12 o'clock → opposite extreme
   const beatMs = 60_000 / bpm
   const elapsed = now - lastTickAt
   const u = Math.min(1, elapsed / beatMs)
   const eased = 0.5 - 0.5 * Math.cos(Math.PI * u)
+  // u=0 extreme, u=0.5 upright (12 o'clock), u=1 opposite extreme
   const angle = state.side * MAX_SWING_DEG * (1 - 2 * eased)
   setSwing(angle)
+
+  if (!notePlayedThisSwing && u >= 0.5) {
+    notePlayedThisSwing = true
+    phase += 1
+    audio.tick(pitchFromWeight(state.weightT), phase % 2 === 0)
+  }
 
   if (u >= 1) {
     lastTickAt = now
     state.side = (state.side * -1) as 1 | -1
-    phase += 1
-    audio.tick(pitchFromWeight(state.weightT), phase % 2 === 0)
+    notePlayedThisSwing = false
   }
 
   rafId = requestAnimationFrame(loop)

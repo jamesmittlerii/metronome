@@ -22,60 +22,51 @@ export class MetronomeAudio {
   }
 
   /**
-   * Play a short tick.
-   * @param frequencyHz fundamental of the click body
-   * @param accent slightly louder for the left extreme of the swing
+   * Play a held note (fires at 12 o'clock).
+   * @param frequencyHz fundamental pitch
+   * @param accent slightly louder every other beat
    */
   tick(frequencyHz: number, accent = false): void {
     const ctx = this.ensureContext()
     if (!this.master) return
 
     const now = ctx.currentTime
-    const dur = 0.085
+    const attack = 0.012
+    const hold = 0.18
+    const release = 0.16
+    const dur = attack + hold + release
+    const peak = accent ? 0.72 : 0.52
 
     const osc = ctx.createOscillator()
-    osc.type = 'triangle'
+    osc.type = 'sine'
     osc.frequency.setValueAtTime(frequencyHz, now)
-    osc.frequency.exponentialRampToValueAtTime(
-      Math.max(40, frequencyHz * 0.55),
-      now + dur,
-    )
 
-    const noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.04), ctx.sampleRate)
-    const data = noiseBuf.getChannelData(0)
-    for (let i = 0; i < data.length; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / data.length)
-    }
-    const noise = ctx.createBufferSource()
-    noise.buffer = noiseBuf
+    const partial = ctx.createOscillator()
+    partial.type = 'sine'
+    partial.frequency.setValueAtTime(frequencyHz * 2, now)
 
     const bodyGain = ctx.createGain()
-    const noiseGain = ctx.createGain()
-    const peak = accent ? 0.9 : 0.62
+    const partialGain = ctx.createGain()
 
     bodyGain.gain.setValueAtTime(0.0001, now)
-    bodyGain.gain.exponentialRampToValueAtTime(peak, now + 0.004)
+    bodyGain.gain.exponentialRampToValueAtTime(peak, now + attack)
+    bodyGain.gain.setValueAtTime(peak, now + attack + hold)
     bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + dur)
 
-    noiseGain.gain.setValueAtTime(0.0001, now)
-    noiseGain.gain.exponentialRampToValueAtTime(accent ? 0.22 : 0.14, now + 0.002)
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03)
-
-    const filter = ctx.createBiquadFilter()
-    filter.type = 'bandpass'
-    filter.frequency.value = frequencyHz * 1.6
-    filter.Q.value = 1.2
+    partialGain.gain.setValueAtTime(0.0001, now)
+    partialGain.gain.exponentialRampToValueAtTime(peak * 0.22, now + attack)
+    partialGain.gain.setValueAtTime(peak * 0.18, now + attack + hold)
+    partialGain.gain.exponentialRampToValueAtTime(0.0001, now + dur)
 
     osc.connect(bodyGain)
     bodyGain.connect(this.master)
-    noise.connect(noiseGain)
-    noiseGain.connect(filter)
-    filter.connect(this.master)
+    partial.connect(partialGain)
+    partialGain.connect(this.master)
 
     osc.start(now)
     osc.stop(now + dur + 0.02)
-    noise.start(now)
-    noise.stop(now + 0.04)
+    partial.start(now)
+    partial.stop(now + dur + 0.02)
   }
 
   dispose(): void {
